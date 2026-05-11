@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,25 +9,94 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
+    @apply bg-background text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: rgba(249, 115, 22, 0.25);
+    color: #f97316;
   }
 }
 
 @layer utilities {
   .glass-card {
-    @apply bg-card border border-card-border rounded-2xl shadow-md;
+    @apply bg-card border border-card-border rounded-2xl;
+    backdrop-filter: blur(12px);
   }
 
-  /* Engineering graph-paper grid background */
+  /* Dark engineering grid */
   .bg-grid-engineering {
     background-image:
-      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Radial heat glow — orange */
+  .heat-glow {
+    background: radial-gradient(
+      circle,
+      rgba(249, 115, 22, 0.13) 0%,
+      rgba(249, 115, 22, 0.04) 45%,
+      transparent 70%
+    );
+  }
+
+  /* Radial blue glow */
+  .blue-glow {
+    background: radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.10) 0%,
+      rgba(59, 130, 246, 0.03) 45%,
+      transparent 70%
+    );
+  }
+
+  /* Orange-to-amber gradient text */
+  .text-gradient-heat {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(120deg, #f97316 0%, #fbbf24 60%, #fb923c 100%);
+  }
+
+  /* Orange glow box shadows */
+  .shadow-heat {
+    box-shadow: 0 0 60px -10px rgba(249, 115, 22, 0.35);
+  }
+  .shadow-heat-lg {
+    box-shadow: 0 0 100px -10px rgba(249, 115, 22, 0.5);
   }
 }
 
-/* Service row hover animation */
+/* Card heat accent line on hover */
+.card-heat-line {
+  position: relative;
+}
+.card-heat-line::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f97316 40%, #fbbf24 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 4px 4px 0 0;
+}
+.card-heat-line:hover::before {
+  opacity: 1;
+}
+
+/* HeatArc segment entrance animation */
+@keyframes arc-segment-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Service row */
 .service-row {
   position: relative;
   transition: background-color 0.3s ease;
@@ -39,7 +108,7 @@
   top: 50%;
   transform: translateY(-50%) translateX(8px);
   opacity: 0;
-  color: #ea580c;
+  color: #f97316;
   font-size: 1.5rem;
   font-weight: 700;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -49,5 +118,5 @@
   transform: translateY(-50%) translateX(0px);
 }
 .service-row:hover {
-  background-color: rgba(234, 88, 12, 0.04);
+  background-color: rgba(249, 115, 22, 0.04);
 }

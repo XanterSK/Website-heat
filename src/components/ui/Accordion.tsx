@@ -22,18 +22,24 @@ export function Accordion({ items, className }: AccordionProps) {
   };
 
   return (
-    <div className={cn("w-full divide-y divide-warm-200 border border-warm-200 rounded-2xl overflow-hidden bg-card shadow-md", className)}>
+    <div
+      className={cn(
+        "w-full divide-y divide-card-border border border-card-border rounded-2xl overflow-hidden bg-card",
+        className
+      )}
+    >
       {items.map((item) => (
         <div key={item.id} className="w-full">
           <button
             onClick={() => toggleItem(item.id)}
-            className="flex w-full items-center justify-between px-6 py-4 text-left transition-colors hover:bg-warm-100"
+            className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-primary-light/40"
           >
-            <span className="text-sm font-medium text-foreground">{item.title}</span>
+            <span className="text-sm font-bold text-foreground">{item.title}</span>
             <ChevronDown
-              className={cn("h-4 w-4 text-muted-foreground transition-transform duration-200", {
-                "rotate-180 text-primary": openItem === item.id,
-              })}
+              className={cn(
+                "h-4 w-4 text-brand-muted transition-transform duration-300 shrink-0 ml-4",
+                { "rotate-180 text-accent": openItem === item.id }
+              )}
             />
           </button>
           <AnimatePresence>
@@ -45,7 +51,7 @@ export function Accordion({ items, className }: AccordionProps) {
                 transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <div className="px-6 pb-4 pt-0 text-sm text-zinc-600">
+                <div className="px-6 pb-5 pt-0 text-sm text-brand-muted">
                   {item.content}
                 </div>
               </motion.div>

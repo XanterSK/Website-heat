@@ -178,7 +178,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>('sk');
 
   const t = (key: TranslationKey): string => {
     return translations[language][key] || translations['en'][key] || key;

@@ -17,10 +17,9 @@ export function Navbar() {
   const [heroPhase, setHeroPhase] = useState(0);
 
   useEffect(() => {
-    // Initial check in case they reload halfway down the page
     if (window.scrollY > 20) {
       setScrolled(true);
-      setHeroPhase(2);
+      setHeroPhase(1);
     }
 
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -38,9 +37,7 @@ export function Navbar() {
     e.preventDefault();
     setMobileOpen(false);
     const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const isNavbarHidden = heroPhase === 0 && !scrolled;
@@ -49,68 +46,57 @@ export function Navbar() {
     <>
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 ease-[0.16,1,0.3,1] ${
-          isNavbarHidden ? "opacity-0 -translate-y-full pointer-events-none" : "opacity-100 translate-y-0 pointer-events-auto"
+          isNavbarHidden
+            ? "opacity-0 -translate-y-full pointer-events-none"
+            : "opacity-100 translate-y-0 pointer-events-auto"
         } ${
           scrolled
-            ? "bg-white/80 backdrop-blur-xl border-b border-zinc-200/60 shadow-sm"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-background/85 backdrop-blur-xl border-b border-white/8 shadow-[0_1px_0_0_rgba(255,255,255,0.05)]"
+            : "bg-background/60 backdrop-blur-md border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-          {/* ── Left: Brand ── */}
+          {/* Logo wordmark */}
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className={`font-bold tracking-[0.2em] uppercase text-sm transition-colors duration-300 ${
-              scrolled ? "text-zinc-900" : "text-zinc-900"
-            }`}
+            className="font-black tracking-[0.18em] uppercase text-sm text-gradient-heat transition-opacity hover:opacity-80"
           >
             Heat Control
           </a>
 
-          {/* ── Center: Desktop Links ── */}
+          {/* Desktop nav links */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNav(e, link.href)}
-                className={`relative text-sm font-medium transition-colors duration-300 group ${
-                  scrolled
-                    ? "text-zinc-500 hover:text-zinc-900"
-                    : "text-zinc-500 hover:text-zinc-900"
-                }`}
+                className="relative text-sm font-medium text-brand-muted hover:text-foreground transition-colors duration-200 group"
               >
                 {link.label[language]}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-primary transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-accent transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
           </div>
 
-          {/* ── Right: Language Toggle + Mobile Hamburger ── */}
           <div className="flex items-center gap-3">
-            {/* Language Toggle – inline in navbar */}
-            <div className="hidden md:flex items-center bg-zinc-100/80 border border-zinc-200/60 rounded-full p-0.5">
+            {/* Language toggle */}
+            <div className="hidden md:flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
               <button
                 onClick={() => setLanguage("en")}
                 className={`relative px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-300 ${
-                  language === "en"
-                    ? "text-primary-dark"
-                    : "text-zinc-400 hover:text-zinc-900"
+                  language === "en" ? "text-accent" : "text-brand-muted hover:text-foreground"
                 }`}
               >
                 {language === "en" && (
                   <motion.div
                     layoutId="nav-language-pill"
-                    className="absolute inset-0 bg-white rounded-full shadow-sm border border-zinc-200/60"
-                    transition={{
-                      type: "spring",
-                      bounce: 0.2,
-                      duration: 0.5,
-                    }}
+                    className="absolute inset-0 bg-white/10 rounded-full border border-white/15"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                   />
                 )}
                 <span className="relative z-10">EN</span>
@@ -118,43 +104,42 @@ export function Navbar() {
               <button
                 onClick={() => setLanguage("sk")}
                 className={`relative px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-300 ${
-                  language === "sk"
-                    ? "text-primary-dark"
-                    : "text-zinc-400 hover:text-zinc-900"
+                  language === "sk" ? "text-accent" : "text-brand-muted hover:text-foreground"
                 }`}
               >
                 {language === "sk" && (
                   <motion.div
                     layoutId="nav-language-pill"
-                    className="absolute inset-0 bg-white rounded-full shadow-sm border border-zinc-200/60"
-                    transition={{
-                      type: "spring",
-                      bounce: 0.2,
-                      duration: 0.5,
-                    }}
+                    className="absolute inset-0 bg-white/10 rounded-full border border-white/15"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                   />
                 )}
                 <span className="relative z-10">SK</span>
               </button>
             </div>
 
-            {/* Hamburger – mobile only */}
+            {/* Contact CTA — desktop */}
+            <a
+              href="#contact"
+              onClick={(e) => handleNav(e, "#contact")}
+              className="hidden md:inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-accent/15 border border-accent/30 text-accent hover:bg-accent hover:text-white transition-all duration-300"
+            >
+              {language === 'sk' ? 'Kontakt' : 'Contact'}
+            </a>
+
+            {/* Mobile hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 text-zinc-700 hover:text-zinc-900 transition-colors"
+              className="md:hidden p-2 text-brand-muted hover:text-foreground transition-colors"
               aria-label="Toggle menu"
             >
-              {mobileOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* ── Mobile Menu Overlay ── */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -162,9 +147,12 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl pt-20 px-8 md:hidden"
+            className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl pt-20 px-8 md:hidden"
           >
-            <div className="flex flex-col gap-1">
+            {/* Background glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] heat-glow opacity-50 pointer-events-none" />
+
+            <div className="relative flex flex-col gap-1">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.href}
@@ -172,38 +160,31 @@ export function Navbar() {
                   onClick={(e) => handleNav(e, link.href)}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 + 0.1 }}
-                  className="text-2xl font-bold text-zinc-900 py-4 border-b border-zinc-200 hover:text-primary transition-colors"
+                  transition={{ delay: i * 0.06 + 0.1 }}
+                  className="text-2xl font-black text-foreground py-4 border-b border-white/8 hover:text-accent transition-colors"
                 >
                   {link.label[language]}
                 </motion.a>
               ))}
             </div>
 
-            {/* Mobile Language Toggle */}
-            <div className="mt-10 flex items-center gap-2">
+            <div className="relative mt-10 flex items-center gap-2">
               <button
-                onClick={() => {
-                  setLanguage("en");
-                  setMobileOpen(false);
-                }}
-                className={`px-5 py-2.5 rounded-sm border text-sm font-semibold transition-colors ${
+                onClick={() => { setLanguage("en"); setMobileOpen(false); }}
+                className={`px-5 py-2.5 rounded-lg border text-sm font-bold transition-colors ${
                   language === "en"
-                    ? "bg-primary text-white border-primary"
-                    : "bg-transparent text-zinc-500 border-zinc-300 hover:border-zinc-400"
+                    ? "bg-accent text-white border-accent"
+                    : "bg-transparent text-brand-muted border-white/15 hover:border-white/30"
                 }`}
               >
                 English
               </button>
               <button
-                onClick={() => {
-                  setLanguage("sk");
-                  setMobileOpen(false);
-                }}
-                className={`px-5 py-2.5 rounded-sm border text-sm font-semibold transition-colors ${
+                onClick={() => { setLanguage("sk"); setMobileOpen(false); }}
+                className={`px-5 py-2.5 rounded-lg border text-sm font-bold transition-colors ${
                   language === "sk"
-                    ? "bg-primary text-white border-primary"
-                    : "bg-transparent text-zinc-500 border-zinc-300 hover:border-zinc-400"
+                    ? "bg-accent text-white border-accent"
+                    : "bg-transparent text-brand-muted border-white/15 hover:border-white/30"
                 }`}
               >
                 Slovenčina
