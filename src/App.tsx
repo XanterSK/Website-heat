@@ -4,43 +4,96 @@ import { Navbar } from "./components/ui/Navbar";
 import { AnimatedIntroHero } from "./components/ui/animated-intro-hero";
 import { AnimatedCounter } from "./components/ui/AnimatedCounter";
 import {
-  Download,
   CheckCircle2,
   Mail,
   MapPin,
   Phone,
-  FileText,
   ArrowRight,
   Thermometer,
   ClipboardList,
   ShieldCheck,
   Zap,
+  TrendingUp,
+  FileText,
+  Cpu,
+  Handshake,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 
 function App() {
   const { t, language } = useLanguage();
 
+  // Process steps — Slide 7
   const processSteps = language === 'sk'
     ? [
-        { num: "01", title: "Energetický audit", desc: "Kompletná analýza spotreby a tepelných strát siete. Identifikácia kritických miest a potenciálu úspor.", icon: <Thermometer className="w-5 h-5 text-accent" /> },
-        { num: "02", title: "Návrh riešenia", desc: "Odporúčania s merateľnými KPI a ROI projekciou. Výber optimálnych technológií a dodávateľov.", icon: <ClipboardList className="w-5 h-5 text-accent" /> },
-        { num: "03", title: "Realizácia a dohľad", desc: "Technický dozor počas celého procesu rekonštrukcie. Kontrola kvality, termínov a rozpočtu.", icon: <ShieldCheck className="w-5 h-5 text-accent" /> },
-        { num: "04", title: "Overenie výsledkov", desc: "Záverečný audit porovná skutočné úspory s plánom. Priebežný monitoring a optimalizácia.", icon: <Zap className="w-5 h-5 text-accent" /> },
+        { num: "01", title: "Úvodné stretnutie", desc: "Bezplatne zmapujeme váš objekt, overíme zákonnú možnosť odpojenia od CZT a predložíme prvé orientačné čísla.", badge: "Zadarmo · 60–90 min", icon: <Thermometer className="w-5 h-5 text-accent" /> },
+        { num: "02", title: "Technicko-ekonomická štúdia", desc: "Detailný dokument s 3 technickými variantmi a 4 finančnými modelmi. Cena 1 500 – 4 500 €, plne odpočítateľná pri realizácii.", badge: "4–8 týždňov", icon: <ClipboardList className="w-5 h-5 text-accent" /> },
+        { num: "03", title: "Projekt a realizácia", desc: "Projekt, povolenia, dodávka, montáž, odpojenie od CZT a kolaudácia — všetko zastrešíme my.", badge: "8–14 mesiacov", icon: <ShieldCheck className="w-5 h-5 text-accent" /> },
+        { num: "04", title: "Dlhodobá prevádzka", desc: "Monitoring 24/7, preventívny servis 2× ročne, havarijný zásah do 8 hodín. Na 10, 15 alebo 20 rokov — podľa modelu.", badge: "10–20 rokov", icon: <Zap className="w-5 h-5 text-accent" /> },
       ]
     : [
-        { num: "01", title: "Energy Audit", desc: "Full consumption and heat-loss analysis of the network. Identification of critical bottlenecks and savings potential.", icon: <Thermometer className="w-5 h-5 text-accent" /> },
-        { num: "02", title: "Solution Design", desc: "Recommendations with measurable KPIs and ROI projection. Selection of optimal technologies and contractors.", icon: <ClipboardList className="w-5 h-5 text-accent" /> },
-        { num: "03", title: "Implementation & Oversight", desc: "Technical supervision throughout the full reconstruction. Quality, deadline, and budget control.", icon: <ShieldCheck className="w-5 h-5 text-accent" /> },
-        { num: "04", title: "Results Verification", desc: "Final audit benchmarks real savings against the plan. Continuous monitoring and optimization.", icon: <Zap className="w-5 h-5 text-accent" /> },
+        { num: "01", title: "Initial Meeting", desc: "We map your building free of charge, verify the legal eligibility for CZT disconnection, and present first indicative figures.", badge: "Free · 60–90 min", icon: <Thermometer className="w-5 h-5 text-accent" /> },
+        { num: "02", title: "Technical-Economic Study", desc: "Detailed document with 3 technical variants and 4 financial models. Cost €1,500–4,500, fully deducted from the project.", badge: "4–8 Weeks", icon: <ClipboardList className="w-5 h-5 text-accent" /> },
+        { num: "03", title: "Design & Implementation", desc: "Design, permits, supply, installation, CZT disconnection, and handover — all handled by us.", badge: "8–14 Months", icon: <ShieldCheck className="w-5 h-5 text-accent" /> },
+        { num: "04", title: "Long-Term Operation", desc: "24/7 monitoring, preventive service twice a year, emergency response within 8 hours. For 10, 15, or 20 years depending on model.", badge: "10–20 Years", icon: <Zap className="w-5 h-5 text-accent" /> },
       ];
+
+  // Financing models — Slide 4
+  const financingModels = [
+    {
+      model: t('financing.model1'),
+      label: t('financing.model1.label'),
+      invest: t('financing.model1.invest'),
+      saving: t('financing.model1.saving'),
+      period: t('financing.model1.period'),
+      desc: t('financing.model1.desc'),
+      highlight: false,
+    },
+    {
+      model: t('financing.model2'),
+      label: t('financing.model2.label'),
+      invest: t('financing.model2.invest'),
+      saving: t('financing.model2.saving'),
+      period: t('financing.model2.period'),
+      desc: t('financing.model2.desc'),
+      highlight: false,
+    },
+    {
+      model: t('financing.model3'),
+      label: t('financing.model3.label'),
+      invest: t('financing.model3.invest'),
+      saving: t('financing.model3.saving'),
+      period: t('financing.model3.period'),
+      desc: t('financing.model3.desc'),
+      highlight: false,
+    },
+    {
+      model: t('financing.model4'),
+      label: t('financing.model4.label'),
+      invest: t('financing.model4.invest'),
+      saving: t('financing.model4.saving'),
+      period: t('financing.model4.period'),
+      desc: t('financing.model4.desc'),
+      highlight: true,
+    },
+  ];
+
+  // Why HEAT CONTROL — Slide 10
+  const whyUsItems = [
+    { icon: <Cpu className="w-5 h-5 text-accent" />, title: t('whyus.1.title'), desc: t('whyus.1.desc') },
+    { icon: <FileText className="w-5 h-5 text-accent" />, title: t('whyus.2.title'), desc: t('whyus.2.desc') },
+    { icon: <ShieldCheck className="w-5 h-5 text-accent" />, title: t('whyus.3.title'), desc: t('whyus.3.desc') },
+    { icon: <ClipboardList className="w-5 h-5 text-accent" />, title: t('whyus.4.title'), desc: t('whyus.4.desc') },
+    { icon: <Zap className="w-5 h-5 text-accent" />, title: t('whyus.5.title'), desc: t('whyus.5.desc') },
+    { icon: <Handshake className="w-5 h-5 text-accent" />, title: t('whyus.6.title'), desc: t('whyus.6.desc') },
+  ];
 
   return (
     <main className="min-h-[100svh] relative bg-background text-foreground overflow-x-hidden font-sans">
 
       <Navbar />
 
-      {/* 1. HERO — video intro + static hero layer */}
+      {/* 1. HERO — video intro + BackgroundPaths layer */}
       <AnimatedIntroHero />
 
       {/* 2. TRUST MARQUEE */}
@@ -61,7 +114,37 @@ function App() {
         </Marquee>
       </section>
 
-      {/* 3. SERVICES — Bento grid */}
+      {/* 3. WHY NOW — Slide 2 */}
+      <section className="py-28 relative bg-primary overflow-hidden">
+        <div className="absolute inset-0 bg-grid-engineering" />
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <div className="mb-16 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('why.label')}</p>
+            <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-[1.05]">
+              {t('why.title')}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { num: "1", icon: <TrendingUp className="w-5 h-5 text-accent" />, title: t('why.1.title'), desc: t('why.1.desc') },
+              { num: "2", icon: <FileText className="w-5 h-5 text-accent" />, title: t('why.2.title'), desc: t('why.2.desc') },
+              { num: "3", icon: <Zap className="w-5 h-5 text-accent" />, title: t('why.3.title'), desc: t('why.3.desc') },
+              { num: "4", icon: <Cpu className="w-5 h-5 text-accent" />, title: t('why.4.title'), desc: t('why.4.desc') },
+            ].map((item) => (
+              <div key={item.num} className="bg-card border border-card-border rounded-2xl p-6 card-heat-line hover:border-accent/35 transition-all duration-300 group">
+                <div className="w-10 h-10 bg-accent/12 rounded-xl flex items-center justify-center mb-4 border border-accent/20 group-hover:bg-accent/22 transition-all duration-300">
+                  {item.icon}
+                </div>
+                <h3 className="text-sm font-black text-foreground mb-2 group-hover:text-accent transition-colors duration-300">{item.title}</h3>
+                <p className="text-xs text-brand-muted leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. SERVICES — Slide 3: 4 pillars */}
       <section id="services" className="py-32 w-full relative bg-background bg-grid-engineering">
         <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-primary to-transparent pointer-events-none" />
 
@@ -74,98 +157,122 @@ function App() {
               {t('services.title')}
             </h2>
             <p className="text-brand-muted mt-4 text-base leading-relaxed max-w-lg">
-              {language === 'sk'
-                ? 'Komplexné riešenia pre každú fázu životného cyklu vašej tepelnej sústavy.'
-                : 'End-to-end solutions for every stage of your heating system lifecycle.'}
+              {t('services.subtitle')}
             </p>
           </div>
 
-          {/* Bento: 1 large left + 2 stacked right */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            {/* Large featured card */}
-            <div className="relative bg-card border border-card-border rounded-3xl p-10 flex flex-col justify-between overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_24px_80px_-12px_rgba(249,115,22,0.2)] transition-all duration-500 min-h-[420px]">
-              <div className="absolute top-0 left-0 w-72 h-72 heat-glow opacity-15 pointer-events-none rounded-full" />
-              <span className="absolute -bottom-6 -right-4 text-[10rem] font-black text-accent/5 leading-none select-none pointer-events-none">01</span>
-
+            <div className="relative bg-card border border-card-border rounded-3xl p-8 flex flex-col justify-between overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.18)] transition-all duration-500">
+              <div className="absolute top-0 left-0 w-64 h-64 heat-glow opacity-12 pointer-events-none rounded-full" />
+              <span className="absolute -bottom-4 -right-3 text-[8rem] font-black text-accent/5 leading-none select-none pointer-events-none">01</span>
               <div className="relative">
-                <div className="w-14 h-14 bg-accent/12 rounded-2xl flex items-center justify-center mb-8 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
-                  <Thermometer className="w-7 h-7 text-accent" />
+                <div className="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center mb-5 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
+                  <Thermometer className="w-6 h-6 text-accent" />
                 </div>
-                <h3 className="text-2xl font-black text-foreground mb-4 leading-tight group-hover:text-accent transition-colors duration-300">
-                  {t('services.consultations')}
-                </h3>
-                <p className="text-brand-muted leading-relaxed text-sm max-w-sm">
-                  {t('services.consultations.desc')}
-                </p>
+                <h3 className="text-xl font-black text-foreground mb-3 leading-tight group-hover:text-accent transition-colors duration-300">{t('services.tech')}</h3>
+                <p className="text-brand-muted text-sm leading-relaxed">{t('services.tech.desc')}</p>
               </div>
-
-              <div className="relative mt-8 flex gap-2 flex-wrap">
-                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.consultations.audit')}</span>
-                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.consultations.esg')}</span>
-                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold text-brand-muted">URSO</span>
-                <span className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold text-brand-muted">TCO</span>
+              <div className="relative mt-6 flex gap-2 flex-wrap">
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.tech.tag1')}</span>
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.tech.tag2')}</span>
               </div>
             </div>
 
-            {/* Right column: 2 stacked */}
-            <div className="flex flex-col gap-5">
-              <div className="relative bg-card border border-card-border rounded-3xl p-8 overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.15)] transition-all duration-500 flex-1">
-                <span className="absolute top-5 right-6 text-7xl font-black text-accent/5 leading-none select-none pointer-events-none">02</span>
-                <div className="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center mb-5 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
-                  <ClipboardList className="w-6 h-6 text-accent" />
-                </div>
-                <h3 className="text-xl font-black text-foreground mb-2 group-hover:text-accent transition-colors duration-300">{t('services.tender')}</h3>
-                <p className="text-brand-muted text-sm leading-relaxed">{t('services.tender.desc')}</p>
-              </div>
-
-              <div className="relative bg-card border border-card-border rounded-3xl p-8 overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.15)] transition-all duration-500 flex-1">
-                <span className="absolute top-5 right-6 text-7xl font-black text-accent/5 leading-none select-none pointer-events-none">03</span>
+            <div className="relative bg-card border border-card-border rounded-3xl p-8 flex flex-col justify-between overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.18)] transition-all duration-500">
+              <span className="absolute -bottom-4 -right-3 text-[8rem] font-black text-accent/5 leading-none select-none pointer-events-none">02</span>
+              <div className="relative">
                 <div className="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center mb-5 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
                   <ShieldCheck className="w-6 h-6 text-accent" />
                 </div>
-                <h3 className="text-xl font-black text-foreground mb-2 group-hover:text-accent transition-colors duration-300">{t('services.supervision')}</h3>
-                <p className="text-brand-muted text-sm leading-relaxed">{t('services.supervision.desc')}</p>
+                <h3 className="text-xl font-black text-foreground mb-3 leading-tight group-hover:text-accent transition-colors duration-300">{t('services.legal')}</h3>
+                <p className="text-brand-muted text-sm leading-relaxed">{t('services.legal.desc')}</p>
+              </div>
+              <div className="relative mt-6 flex gap-2 flex-wrap">
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.legal.tag1')}</span>
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.legal.tag2')}</span>
+              </div>
+            </div>
+
+            <div className="relative bg-card border border-card-border rounded-3xl p-8 flex flex-col justify-between overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.18)] transition-all duration-500">
+              <span className="absolute -bottom-4 -right-3 text-[8rem] font-black text-accent/5 leading-none select-none pointer-events-none">03</span>
+              <div className="relative">
+                <div className="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center mb-5 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
+                  <ClipboardList className="w-6 h-6 text-accent" />
+                </div>
+                <h3 className="text-xl font-black text-foreground mb-3 leading-tight group-hover:text-accent transition-colors duration-300">{t('services.finance')}</h3>
+                <p className="text-brand-muted text-sm leading-relaxed">{t('services.finance.desc')}</p>
+              </div>
+              <div className="relative mt-6 flex gap-2 flex-wrap">
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.finance.tag1')}</span>
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.finance.tag2')}</span>
+              </div>
+            </div>
+
+            <div className="relative bg-card border border-card-border rounded-3xl p-8 flex flex-col justify-between overflow-hidden card-heat-line group hover:border-accent/45 hover:shadow-[0_16px_50px_-10px_rgba(249,115,22,0.18)] transition-all duration-500">
+              <span className="absolute -bottom-4 -right-3 text-[8rem] font-black text-accent/5 leading-none select-none pointer-events-none">04</span>
+              <div className="relative">
+                <div className="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center mb-5 border border-accent/20 group-hover:bg-accent/22 group-hover:scale-105 transition-all duration-300">
+                  <Zap className="w-6 h-6 text-accent" />
+                </div>
+                <h3 className="text-xl font-black text-foreground mb-3 leading-tight group-hover:text-accent transition-colors duration-300">{t('services.operations')}</h3>
+                <p className="text-brand-muted text-sm leading-relaxed">{t('services.operations.desc')}</p>
+              </div>
+              <div className="relative mt-6 flex gap-2 flex-wrap">
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.operations.tag1')}</span>
+                <span className="px-3 py-1.5 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent">{t('services.operations.tag2')}</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. PROCESS — How We Work */}
-      <section className="py-28 relative bg-primary overflow-hidden">
+      {/* 5. FINANCING MODELS — Slide 4 */}
+      <section id="financing" className="py-28 relative bg-primary overflow-hidden">
         <div className="absolute inset-0 bg-grid-engineering" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blue-glow opacity-30 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blue-glow opacity-20 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 relative">
           <div className="mb-16 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">
-              {language === 'sk' ? 'Ako pracujeme' : 'How We Work'}
-            </p>
-            <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight">
-              {language === 'sk' ? 'Náš overený proces' : 'Our Proven Process'}
-            </h2>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('financing.label')}</p>
+            <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight">{t('financing.title')}</h2>
+            <p className="text-brand-muted mt-4 max-w-2xl mx-auto text-base leading-relaxed">{t('financing.subtitle')}</p>
           </div>
 
-          {/* Timeline */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-            {processSteps.map((step, i) => (
-              <div key={i} className="flex gap-6 p-8 group">
-                <div className="flex flex-col items-center">
-                  <div className="w-11 h-11 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center shrink-0 group-hover:border-accent group-hover:bg-accent/20 transition-all duration-300 z-10">
-                    <span className="text-[10px] font-black text-accent">{step.num}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {financingModels.map((m) => (
+              <div
+                key={m.model}
+                className={`relative rounded-3xl p-7 flex flex-col justify-between border transition-all duration-300 group ${
+                  m.highlight
+                    ? 'bg-accent/10 border-accent/40 hover:border-accent shadow-heat'
+                    : 'bg-card border-card-border card-heat-line hover:border-accent/35'
+                }`}
+              >
+                {m.highlight && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-accent rounded-full text-[10px] font-black text-white uppercase tracking-wider whitespace-nowrap">
+                    {language === 'sk' ? 'Najpopulárnejší' : 'Most Popular'}
+                  </span>
+                )}
+                <div>
+                  <div className="mb-4">
+                    <div className="text-lg font-black text-foreground">{m.model}</div>
+                    <div className="text-xs text-brand-muted font-medium">{m.label}</div>
                   </div>
-                  {/* Connector — only for first 2 in desktop (left col) */}
-                  {i < 2 && (
-                    <div className="w-px flex-1 mt-3 bg-gradient-to-b from-accent/30 to-transparent min-h-[40px] hidden md:block" />
-                  )}
-                </div>
-                <div className="pb-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    {step.icon}
-                    <h3 className="text-base font-black text-foreground group-hover:text-accent transition-colors duration-300">{step.title}</h3>
+                  <div className="grid grid-cols-3 gap-2 mb-5 py-4 border-y border-white/8">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-wider text-brand-muted mb-0.5">{t('financing.invest')}</div>
+                      <div className="text-sm font-black text-accent">{m.invest}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-wider text-brand-muted mb-0.5">{t('financing.saving')}</div>
+                      <div className="text-sm font-black text-foreground">{m.saving}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-wider text-brand-muted mb-0.5">{t('financing.period')}</div>
+                      <div className="text-sm font-black text-foreground">{m.period}</div>
+                    </div>
                   </div>
-                  <p className="text-sm text-brand-muted leading-relaxed">{step.desc}</p>
+                  <p className="text-xs text-brand-muted leading-relaxed">{m.desc}</p>
                 </div>
               </div>
             ))}
@@ -173,31 +280,66 @@ function App() {
         </div>
       </section>
 
-      {/* 5. STATS — Case Study */}
-      <section id="case-study" className="py-28 md:py-40 bg-primary-dark relative overflow-hidden">
+      {/* 6. PROCESS — Slide 7 */}
+      <section className="py-28 relative bg-background overflow-hidden">
+        <div className="absolute inset-0 bg-grid-engineering" />
+
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <div className="mb-16 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('process.label')}</p>
+            <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight">{t('process.title')}</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+            {processSteps.map((step, i) => (
+              <div key={i} className="flex gap-6 p-8 group">
+                <div className="flex flex-col items-center">
+                  <div className="w-11 h-11 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center shrink-0 group-hover:border-accent group-hover:bg-accent/20 transition-all duration-300 z-10">
+                    <span className="text-[10px] font-black text-accent">{step.num}</span>
+                  </div>
+                  {i < 2 && (
+                    <div className="w-px flex-1 mt-3 bg-gradient-to-b from-accent/30 to-transparent min-h-[40px] hidden md:block" />
+                  )}
+                </div>
+                <div className="pb-4">
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    {step.icon}
+                    <h3 className="text-base font-black text-foreground group-hover:text-accent transition-colors duration-300">{step.title}</h3>
+                    <span className="px-2 py-0.5 bg-accent/12 border border-accent/25 rounded-full text-[10px] font-bold text-accent">{step.badge}</span>
+                  </div>
+                  <p className="text-sm text-brand-muted leading-relaxed mt-1">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. STATS + SAVINGS EXAMPLE — Slide 1 numbers + Slide 9 example */}
+      <section id="numbers" className="py-28 md:py-40 bg-primary-dark relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] heat-glow opacity-20 pointer-events-none" />
         <div className="absolute inset-0 bg-grid-engineering" />
-        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-primary to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-background to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-primary-dark to-transparent pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="mb-20 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('method.card.badge')}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('stats.label')}</p>
             <h2 className="text-4xl md:text-5xl font-black text-foreground leading-tight tracking-tight">
-              {t('method.title.1')}{' '}
-              <span className="text-gradient-heat">{t('method.title.2')}</span>
+              {t('stats.title')}{' '}
+              <span className="text-gradient-heat">{t('stats.title2')}</span>
             </h2>
             <p className="text-base md:text-lg text-brand-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-              {t('method.subtitle')}
+              {t('stats.subtitle')}
             </p>
           </div>
 
-          {/* Stat cards with animated counters */}
+          {/* Stat cards — Slide 1 headline numbers: 40%, 0€, 20yr */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mb-20">
             {[
-              { target: 4, suffix: "+", label: t('method.stat1.label'), unit: t('method.stat1.unit') },
-              { target: 300, suffix: "+", label: t('method.stat2.label'), unit: t('method.stat2.unit') },
-              { target: 98, suffix: "%", label: t('method.stat3.label'), unit: t('method.stat3.unit') },
+              { target: 40, suffix: t('stats.1.suffix'), label: t('stats.1.label'), unit: t('stats.1.unit') },
+              { target: 0,  suffix: t('stats.2.suffix'), label: t('stats.2.label'), unit: t('stats.2.unit') },
+              { target: 20, suffix: t('stats.3.suffix'), label: t('stats.3.label'), unit: t('stats.3.unit') },
             ].map((stat, i) => (
               <div key={i} className="bg-card/50 backdrop-blur-sm rounded-3xl p-10 border border-card-border hover:border-accent/35 transition-all duration-300 group">
                 <div className="relative mb-3">
@@ -212,33 +354,33 @@ function App() {
             ))}
           </div>
 
-          {/* Featured project detail */}
-          <div className="bg-card/40 border border-card-border rounded-3xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          {/* Savings example — Slide 9 */}
+          <div className="bg-card/40 border border-card-border rounded-3xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
             <div>
               <span className="inline-block px-3 py-1 bg-accent/12 border border-accent/25 rounded-full text-xs font-bold text-accent uppercase tracking-wider mb-5">
-                {language === 'sk' ? 'Pilotný projekt' : 'Pilot Project'}
+                {t('savings.badge')}
               </span>
               <h3 className="text-2xl md:text-3xl font-black text-foreground mb-4 leading-tight">
-                {language === 'sk' ? 'Rezidenčný komplex — Bratislava' : 'Residential Complex — Bratislava'}
+                {t('savings.title')}
               </h3>
-              <p className="text-brand-muted leading-relaxed text-sm">
-                {language === 'sk'
-                  ? 'Kompletná optimalizácia tepelného hospodárstva pre komplex 300+ bytov. Výsledok: 4 roky nepretržitej prevádzky s 98% tepelnou účinnosťou a merateľným znížením prevádzkových nákladov.'
-                  : 'Full thermal management optimization for a 300+ unit complex. Result: 4+ years of continuous operation at 98% thermal efficiency with measurable reduction in operating costs.'}
+              <p className="text-brand-muted leading-relaxed text-sm mb-6">
+                {t('savings.desc')}
+              </p>
+              <p className="text-xs text-brand-muted/60 leading-relaxed">
+                {t('savings.note')}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: language === 'sk' ? 'Tepelná efektivita' : 'Thermal Efficiency', value: '98%', color: 'accent' },
-                { label: language === 'sk' ? 'Nepretržitá prevádzka' : 'Continuous Operation', value: '4+ yr', color: 'accent' },
-                { label: language === 'sk' ? 'Zníženie TCO' : 'TCO Reduction', value: '↓32%', color: 'brand-teal' },
-                { label: language === 'sk' ? 'Bytových jednotiek' : 'Residential Units', value: '300+', color: 'brand-teal' },
-              ].map((item, i) => (
-                <div key={i} className="bg-background/50 rounded-2xl p-5 border border-card-border">
-                  <div className={`text-2xl font-black mb-1 ${item.color === 'accent' ? 'text-accent' : 'text-brand-teal'}`}>
-                    {item.value}
-                  </div>
-                  <div className="text-xs text-brand-muted font-medium leading-tight">{item.label}</div>
+                { model: 'CAPEX', saving: language === 'sk' ? '46% úspora' : '46% savings', value: '457 000 €' },
+                { model: 'EPC / GES', saving: language === 'sk' ? '25% úspora' : '25% savings', value: '246 500 €' },
+                { model: 'Leasing', saving: language === 'sk' ? '13% úspora' : '13% savings', value: '127 000 €' },
+                { model: 'PPA', saving: language === 'sk' ? '28% úspora' : '28% savings', value: '279 000 €' },
+              ].map((item) => (
+                <div key={item.model} className="bg-background/50 rounded-2xl p-5 border border-card-border hover:border-accent/30 transition-colors">
+                  <div className="text-xs font-black uppercase tracking-wider text-accent mb-1">{item.model}</div>
+                  <div className="text-xl font-black text-foreground mb-0.5">{item.value}</div>
+                  <div className="text-xs text-brand-muted">{item.saving} · {t('savings.period')}</div>
                 </div>
               ))}
             </div>
@@ -246,72 +388,65 @@ function App() {
         </div>
       </section>
 
-      {/* 6. COMPLIANCE */}
-      <section id="standards" className="py-28 relative bg-primary">
+      {/* 8. WHY HEAT CONTROL — Slide 10 */}
+      <section className="py-28 relative bg-primary overflow-hidden">
+        <div className="absolute inset-0 bg-grid-engineering" />
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <div className="mb-16 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">{t('whyus.label')}</p>
+            <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-[1.05] mb-4">
+              {t('whyus.title')}
+            </h2>
+            <p className="text-brand-muted text-base leading-relaxed">
+              {t('whyus.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {whyUsItems.map((item, i) => (
+              <div key={i} className="bg-card border border-card-border rounded-2xl p-7 card-heat-line hover:border-accent/35 transition-all duration-300 group">
+                <div className="w-10 h-10 bg-accent/12 rounded-xl flex items-center justify-center mb-4 border border-accent/20 group-hover:bg-accent/22 transition-all duration-300">
+                  {item.icon}
+                </div>
+                <h3 className="text-sm font-black text-foreground mb-2 group-hover:text-accent transition-colors duration-300">{item.title}</h3>
+                <p className="text-xs text-brand-muted leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. FAQ — Slide 11 */}
+      <section className="py-28 relative bg-background">
         <div className="absolute inset-0 bg-grid-engineering" />
         <div className="relative w-full max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">
-              {language === 'sk' ? 'Dokumentácia' : 'Documentation'}
-            </p>
-            <h2 className="text-4xl md:text-5xl font-black mb-4 text-foreground tracking-tight">{t('compliance.title')}</h2>
-            <p className="text-brand-muted max-w-2xl mx-auto">{t('compliance.subtitle')}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">FAQ</p>
+            <h2 className="text-4xl md:text-5xl font-black mb-4 text-foreground tracking-tight">{t('faq.title')}</h2>
+            <p className="text-brand-muted max-w-2xl mx-auto">{t('faq.subtitle')}</p>
           </div>
 
           <Accordion
             items={[
-              {
-                id: "item-1",
-                title: "Cenové rozhodnutie 2024",
-                content: (
-                  <div className="flex items-center justify-between p-4 border border-card-border bg-background/60 rounded-xl hover:border-accent/30 transition-colors">
-                    <div className="flex items-center gap-3">
-                      <FileText className="w-5 h-5 text-accent shrink-0" />
-                      <div>
-                        <div className="text-foreground font-semibold text-sm">{t('compliance.file1')}</div>
-                        <div className="text-xs text-brand-muted mt-0.5">2.4 MB · {t('compliance.file1.date')}</div>
-                      </div>
-                    </div>
-                    <button className="p-2 hover:bg-accent/10 rounded-full transition-colors group">
-                      <Download className="w-5 h-5 text-brand-muted group-hover:text-accent transition-colors" />
-                    </button>
-                  </div>
-                ),
-              },
-              {
-                id: "item-2",
-                title: "Štandardy kvality 2023",
-                content: (
-                  <div className="flex items-center justify-between p-4 border border-card-border bg-background/60 rounded-xl hover:border-accent/30 transition-colors">
-                    <div className="flex items-center gap-3">
-                      <FileText className="w-5 h-5 text-accent shrink-0" />
-                      <div>
-                        <div className="text-foreground font-semibold text-sm">{t('compliance.file2')}</div>
-                        <div className="text-xs text-brand-muted mt-0.5">1.8 MB · {t('compliance.file2.date')}</div>
-                      </div>
-                    </div>
-                    <button className="p-2 hover:bg-accent/10 rounded-full transition-colors group">
-                      <Download className="w-5 h-5 text-brand-muted group-hover:text-accent transition-colors" />
-                    </button>
-                  </div>
-                ),
-              },
+              { id: "faq-1", title: t('faq.q1'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a1')}</p> },
+              { id: "faq-2", title: t('faq.q2'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a2')}</p> },
+              { id: "faq-3", title: t('faq.q3'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a3')}</p> },
+              { id: "faq-4", title: t('faq.q4'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a4')}</p> },
+              { id: "faq-5", title: t('faq.q5'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a5')}</p> },
+              { id: "faq-6", title: t('faq.q6'), content: <p className="text-brand-muted text-sm leading-relaxed py-2">{t('faq.a6')}</p> },
             ]}
           />
         </div>
       </section>
 
-      {/* 7. PRE-CONTACT CTA BANNER */}
+      {/* 10. PRE-CONTACT CTA BANNER */}
       <section className="relative py-28 overflow-hidden bg-primary-dark">
-        {/* Radial heat sweep */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{ background: "radial-gradient(ellipse 70% 60% at 65% 50%, rgba(249,115,22,0.13) 0%, transparent 70%)" }}
         />
         <div className="absolute inset-0 bg-grid-engineering" />
-        {/* Left orange accent bar */}
         <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-accent to-transparent opacity-50" />
-        {/* Bottom-right arc decoration */}
         <svg className="absolute bottom-0 right-0 w-72 h-72 opacity-[0.07] pointer-events-none" viewBox="0 0 288 288" fill="none">
           {[50, 90, 130, 170, 210, 255].map((r) => (
             <path key={r} d={`M 288 288 m -${r} 0 a ${r} ${r} 0 0 0 ${r} -${r}`} stroke="#f97316" strokeWidth="1.5" strokeLinecap="round" />
@@ -320,19 +455,19 @@ function App() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-6">
-            {language === 'sk' ? 'Nasledujúci krok' : 'Next Step'}
+            {language === 'sk' ? 'Prvý krok zadarmo' : 'First Step Is Free'}
           </p>
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-foreground tracking-tight leading-[1.0] mb-8">
             {language === 'sk' ? (
-              <>Znížte náklady.<br /><span className="text-gradient-heat">Dnes.</span></>
+              <>Odpojte sa od CZT.<br /><span className="text-gradient-heat">Bez rizika.</span></>
             ) : (
-              <>Cut your costs.<br /><span className="text-gradient-heat">Today.</span></>
+              <>Disconnect from CZT.<br /><span className="text-gradient-heat">No Risk.</span></>
             )}
           </h2>
           <p className="text-brand-muted text-lg mb-12 max-w-xl mx-auto leading-relaxed">
             {language === 'sk'
-              ? 'Bezplatná konzultácia. Konkrétne čísla. Žiadne záväzky.'
-              : 'Free consultation. Concrete numbers. Zero commitment.'}
+              ? 'Bezplatné úvodné stretnutie. Konkrétne čísla. Žiadne záväzky.'
+              : 'Free initial meeting. Concrete numbers. Zero commitment.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
@@ -341,26 +476,18 @@ function App() {
               onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}
               className="inline-flex items-center gap-2.5 rounded-full text-white text-sm font-black px-10 py-5 transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] bg-accent hover:bg-accent-dark shadow-heat hover:shadow-heat-lg tracking-wider uppercase"
             >
-              {language === 'sk' ? 'Začať konzultáciu' : 'Start a Consultation'}
+              {language === 'sk' ? 'Dohodnúť stretnutie' : 'Book a Meeting'}
               <ArrowRight className="w-4 h-4" />
             </a>
 
-            {/* Avatar social proof */}
-            <div className="flex items-center gap-3 text-brand-muted text-sm">
-              <div className="flex -space-x-2">
-                {['JN', 'MK', 'PH', 'RV'].map((initials) => (
-                  <div key={initials} className="w-9 h-9 rounded-full bg-primary border-2 border-accent/30 flex items-center justify-center text-[10px] font-black text-accent">
-                    {initials}
-                  </div>
-                ))}
-              </div>
-              <span>{language === 'sk' ? '20+ spokojných klientov' : '20+ satisfied clients'}</span>
+            <div className="text-brand-muted text-sm">
+              <span className="opacity-70">{language === 'sk' ? 'Licencia NACE 35300 · Poistenie zodpovednosti 2 mil. €' : 'NACE 35300 License · €2M Liability Insurance'}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. CONTACT */}
+      {/* 11. CONTACT — Slide 12 */}
       <section id="contact" className="py-28 border-t border-white/6 relative bg-primary-dark">
         <div className="absolute inset-0 bg-grid-engineering" />
         <div className="absolute right-0 top-0 w-[500px] h-full heat-glow opacity-12 pointer-events-none" />
@@ -368,7 +495,6 @@ function App() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-            {/* Left — info */}
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">
                 {language === 'sk' ? 'Kontaktujte nás' : 'Get In Touch'}
@@ -379,8 +505,8 @@ function App() {
               <div className="space-y-7">
                 {[
                   { icon: <MapPin className="w-5 h-5 text-accent" />, label: t('contact.address.label'), content: <div className="text-foreground font-medium leading-relaxed">Tylova 1042/11<br />831 04 Bratislava<br />{t('contact.address.country')}</div> },
-                  { icon: <Phone className="w-5 h-5 text-accent" />, label: t('contact.phone.label'), content: <a href="tel:+421918113689" className="text-xl font-bold text-foreground hover:text-accent transition-colors">+421 918 113 689</a> },
-                  { icon: <Mail className="w-5 h-5 text-accent" />, label: t('contact.email.label'), content: <a href="mailto:info@heatcontrol.sk" className="text-base font-medium text-foreground hover:text-accent transition-colors">info@heatcontrol.sk</a> },
+                  { icon: <Phone className="w-5 h-5 text-accent" />, label: t('contact.phone.label'), content: <a href="tel:+421917308267" className="text-xl font-bold text-foreground hover:text-accent transition-colors">+421 917 308 267</a> },
+                  { icon: <Mail className="w-5 h-5 text-accent" />, label: t('contact.email.label'), content: <a href="mailto:szabo@heatcontrol.sk" className="text-base font-medium text-foreground hover:text-accent transition-colors">szabo@heatcontrol.sk</a> },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <div className="w-10 h-10 bg-accent/12 rounded-xl flex items-center justify-center shrink-0 border border-accent/20">{item.icon}</div>
@@ -393,7 +519,6 @@ function App() {
               </div>
             </div>
 
-            {/* Right — form */}
             <div className="bg-card border border-card-border rounded-3xl p-8 md:p-10">
               <h3 className="text-lg font-black text-foreground mb-6">
                 {language === 'sk' ? 'Odoslať dopyt' : 'Send an Inquiry'}
@@ -434,17 +559,16 @@ function App() {
         </div>
       </section>
 
-      {/* 9. FOOTER */}
+      {/* 12. FOOTER */}
       <footer className="pt-16 pb-10 border-t border-white/6 bg-primary-dark">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
-            {/* Brand */}
             <div className="col-span-2 md:col-span-1">
               <div className="font-black text-lg tracking-[0.15em] uppercase text-gradient-heat mb-3">Heat Control</div>
               <p className="text-brand-muted text-sm leading-relaxed mb-5">
                 {language === 'sk'
-                  ? 'Odborné TZB konzultácie, správa tendrov a stavebný dozor na Slovensku.'
-                  : 'Expert MEP consultations, tender management and site supervision in Slovakia.'}
+                  ? 'Prechod z CZT na vlastný zdroj tepla s OZE. Bez vstupnej investície. Garantovaná úspora na 20 rokov.'
+                  : 'Transition from district heating to renewable energy. Zero upfront investment. Guaranteed savings for 20 years.'}
               </p>
               <div className="flex items-center gap-2 text-xs text-brand-muted">
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
@@ -452,14 +576,14 @@ function App() {
               </div>
             </div>
 
-            {/* Services */}
             <div>
               <h4 className="text-xs font-black uppercase tracking-[0.2em] text-foreground/40 mb-5">{language === 'sk' ? 'Služby' : 'Services'}</h4>
               <ul className="space-y-3">
                 {[
-                  t('services.consultations'),
-                  t('services.tender'),
-                  t('services.supervision'),
+                  t('services.tech'),
+                  t('services.legal'),
+                  t('services.finance'),
+                  t('services.operations'),
                 ].map((item) => (
                   <li key={item}>
                     <a href="#services" onClick={(e) => { e.preventDefault(); document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" }); }} className="text-sm text-brand-muted hover:text-accent transition-colors">{item}</a>
@@ -468,28 +592,28 @@ function App() {
               </ul>
             </div>
 
-            {/* Company */}
             <div>
-              <h4 className="text-xs font-black uppercase tracking-[0.2em] text-foreground/40 mb-5">{language === 'sk' ? 'Spoločnosť' : 'Company'}</h4>
+              <h4 className="text-xs font-black uppercase tracking-[0.2em] text-foreground/40 mb-5">{language === 'sk' ? 'Informácie' : 'Info'}</h4>
               <ul className="space-y-3">
                 {[
-                  { label: t('method.card.badge'), href: '#case-study' },
-                  { label: language === 'sk' ? 'Štandardy' : 'Standards', href: '#standards' },
+                  { label: language === 'sk' ? 'Prečo teraz?' : 'Why Now?', href: '#' },
+                  { label: language === 'sk' ? 'Financovanie' : 'Financing', href: '#financing' },
+                  { label: language === 'sk' ? 'Čísla' : 'Numbers', href: '#numbers' },
+                  { label: 'FAQ', href: '#' },
                 ].map((item) => (
-                  <li key={item.href}>
+                  <li key={item.label}>
                     <a href={item.href} onClick={(e) => { e.preventDefault(); document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" }); }} className="text-sm text-brand-muted hover:text-accent transition-colors">{item.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Contact */}
             <div>
               <h4 className="text-xs font-black uppercase tracking-[0.2em] text-foreground/40 mb-5">{language === 'sk' ? 'Kontakt' : 'Contact'}</h4>
               <ul className="space-y-3 text-sm text-brand-muted">
                 <li>Bratislava, {language === 'sk' ? 'Slovensko' : 'Slovakia'}</li>
-                <li><a href="tel:+421918113689" className="hover:text-accent transition-colors">+421 918 113 689</a></li>
-                <li><a href="mailto:info@heatcontrol.sk" className="hover:text-accent transition-colors">info@heatcontrol.sk</a></li>
+                <li><a href="tel:+421917308267" className="hover:text-accent transition-colors">+421 917 308 267</a></li>
+                <li><a href="mailto:szabo@heatcontrol.sk" className="hover:text-accent transition-colors">szabo@heatcontrol.sk</a></li>
               </ul>
             </div>
           </div>

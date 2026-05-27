@@ -65,16 +65,16 @@ function FloatingPaths({ position }: { position: number }) {
 export function BackgroundPaths() {
   const { language } = useLanguage();
 
-  const line1 = language === "sk" ? "Tepelná efektívnosť." : "Thermal Efficiency.";
-  const line2 = language === "sk" ? "Overená odbornosť." : "Proven Excellence.";
+  const line1 = language === "sk" ? "Slobodu vo vykurovaní" : "Take Control";
+  const line2 = language === "sk" ? "vašej budovy." : "of Your Heating.";
   const subtitle =
     language === "sk"
-      ? "Odborné TZB konzultácie a energetické audity pre rezidenčné a komerčné projekty na Slovensku."
-      : "Expert MEP consultations and energy audits for residential and commercial projects in Slovakia.";
+      ? "Prechod z centrálneho zásobovania teplom na vlastný zdroj tepla s OZE. Bez vstupnej investície. S garantovanou úsporou na 20 rokov."
+      : "Transition from district heating to your own renewable energy system. Zero upfront investment. Guaranteed savings for 20 years.";
   const badge =
     language === "sk"
-      ? "Moderné TZB inžinierstvo & poradenstvo"
-      : "Modern MEP Engineering & Consulting";
+      ? "Prechod z CZT na OZE"
+      : "CZT to Renewable Energy Transition";
 
   const renderWords = (text: string, baseDelay: number, gradient?: boolean) =>
     text.split(" ").map((word, i) => (
@@ -145,7 +145,7 @@ export function BackgroundPaths() {
             }}
             className="inline-flex items-center gap-2.5 rounded-full text-white text-sm font-black px-8 py-4 transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] bg-accent hover:bg-accent-dark shadow-heat tracking-wide"
           >
-            {language === "sk" ? "Prekonzultovať projekt" : "Discuss Your Project"}
+            {language === "sk" ? "Bezplatná konzultácia" : "Free Consultation"}
             <ArrowRight className="w-4 h-4" />
           </a>
           <a
@@ -156,7 +156,7 @@ export function BackgroundPaths() {
             }}
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-muted hover:text-foreground transition-colors px-6 py-4 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/5"
           >
-            {language === "sk" ? "Naše služby" : "Our Services"}
+            {language === "sk" ? "Naše riešenie" : "Our Solution"}
           </a>
         </motion.div>
       </div>
